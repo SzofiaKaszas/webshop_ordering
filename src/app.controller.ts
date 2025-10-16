@@ -1,6 +1,9 @@
 import { Body, Controller, Get, Post, Query, Render, Res } from '@nestjs/common';
 import { AppService } from './app.service';
 import type { Response } from "express";
+import fs from 'fs';
+import path from 'path';
+
 
 class ChosenProductId {
   id: string;
@@ -35,11 +38,11 @@ export class AppController {
 
     switch (parseInt(dto.id)) {
       case 0:
-        return { chosenProduct: "szék", errors }
+        return { chosenProduct: "szék", errors, values: {} }
       case 1:
-        return { chosenProduct: "asztal", errors }
+        return { chosenProduct: "asztal", errors, values: {} }
       case 2:
-        return { chosenProduct: "szekrény", errors }
+        return { chosenProduct: "szekrény", errors, values: {} }
     }
   }
 
@@ -74,6 +77,10 @@ export class AppController {
     const month = parseInt(monthStr, 10);
     const year = parseInt(yearStr, 10);
 
+    if(month > 12 || month < 1){
+      errors.push("Érvényes lejárati dátumot adjon meg")
+    }
+
     const expirationDate = new Date(2000 + year, month, 0);
     const now = new Date();
     now.setHours(0, 0, 0, 0);
@@ -87,6 +94,17 @@ export class AppController {
     }
 
     if (errors.length === 0) {
+      const filePath = path.join(__dirname, '..', 'orders.csv');
+
+      const header = 'termék;név;számlázási cím;szállítási cím\n';
+      const line = `${dto.product};${dto.name};"${dto.billingAddress}";"${dto.shippingAddress}"\n`;
+
+      // ha nincs még fájl, létrehozzuk header-rel
+      if (!fs.existsSync(filePath)) {
+        fs.writeFileSync(filePath, header + line, 'utf8');
+      } else {
+        fs.appendFileSync(filePath, line, 'utf8');
+      }
       res.redirect('/success')
     }
     else {
