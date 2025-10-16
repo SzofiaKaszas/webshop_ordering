@@ -1,8 +1,21 @@
 import { Injectable } from '@nestjs/common';
 
+export interface Product {
+  name: string,
+  pictureUrl: string,
+  price: number
+}
+
+const products: Product[] = [
+  { name: "szék", pictureUrl: "https://www.butormirek.hu/13184/fa-szek-tolgyfabol.jpg", price: 15000 },
+  { name: "asztal", pictureUrl: "https://fenyobutor24.hu/img/91728/31369/512x512,r/31369.webp?time=1716559869", price: 20000 },
+  { name: "szekrény", pictureUrl: "https://butornagy.hu/wp-content/uploads/2025/01/simple-4d2w-sonoma.jpg", price: 25000 }
+]
+
 @Injectable()
 export class AppService {
-  getHello(): string {
-    return 'Hello World!';
+
+  getProducts(): Product[] {
+    return products as Product[];
   }
 }

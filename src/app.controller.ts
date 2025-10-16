@@ -7,7 +7,8 @@ export class AppController {
 
   @Get()
   @Render('index')
-  getHello() {
-    return { message: this.appService.getHello() };
+  writeProducts(){
+    const products = this.appService.getProducts();
+    return {products};
   }
 }
