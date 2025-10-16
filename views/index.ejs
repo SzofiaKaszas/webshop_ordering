@@ -22,6 +22,10 @@
         <p class="card-text">
           <%= product.price %> Ft
         </p>
+        <form method="get" action="/buy">
+        <input type="hidden" name="id" value="<%= product.id %>">
+        <button class="btn">Megveszem</button>
+        </form>
       </div>
       </div>
       </div>
