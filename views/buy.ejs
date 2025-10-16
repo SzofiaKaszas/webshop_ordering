@@ -5,7 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Vegyél</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
 </head>
 
 <body>
@@ -15,16 +16,16 @@
             <%=chosenProduct%>
         </p>
         <label>Teljes név*:</label>
-        <input type="text" placeholder="Valami Valaki" name="name"><br>
+        <input type="text" placeholder="Valami Valaki" name="name" value="<%= values.name || '' %>"><br>
 
         <label>Számlázási cím*:</label>
-        <input type="text" placeholder="Ország, Irányítószám, Város, Utca és házszám" name="billingAddress"><br>
+        <input type="text" placeholder="Ország, Irányítószám, Város, Utca és házszám" name="billingAddress" value="<%= values.billingAddress || '' %>"><br>
 
         <label>Szállítási cím*:</label>
-        <input type="text" placeholder="Ország, Irányítószám, Város, Utca és házszám" name="shippingAddress"><br>
+        <input type="text" placeholder="Ország, Irányítószám, Város, Utca és házszám" name="shippingAddress" value="<%= values.shippingAddress || '' %>"><br>
 
         <label>Kuponkód:</label>
-        <input type="text" placeholder="aBc123" name="coupon"><br>
+        <input type="text" placeholder="aBc123" name="coupon" value="<%= values.coupon || '' %>"><br>
 
         <label>Bankkártya szám*:</label>
         <input type="text" placeholder="XXXX-XXXX-XXXX-XXXX" name="cardNumber"><br>
@@ -35,16 +36,24 @@
         <label>CVC*:</label>
         <input type="number" placeholder="111" name="cvc"><br>
 
-        <% if(error){ %>
+        <% if (errors && errors.length> 0) { %>
             <div class="alert" style="color: red;">
-                <%= error %>!
+                <ul>
+                    <% errors.forEach(error=> { %>
+                        <li>
+                            <%= error %>
+                        </li>
+                        <% }) %>
+                </ul>
             </div>
             <% } %>
 
-        <button class="btn" type="submit">Megrendelés</button>
-        
+                <button class="btn" type="submit">Megrendelés</button>
+
     </form>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
 </body>
 
 </html>
