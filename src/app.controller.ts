@@ -61,6 +61,11 @@ export class AppController {
       errors.push("Teljes nevet adjon meg");
     }
 
+    const regexCoupon = /^[A-Z]{2}-\d{4}$/
+    if(!regexCoupon.test(dto.coupon)){
+      errors.push("Érvényes kuponkódot adjon meg!")
+    }
+
     const regexCardnum = /^\d{4}-\d{4}-\d{4}-\d{4}$/;
 
     if (!regexCardnum.test(dto.cardNumber)) {
